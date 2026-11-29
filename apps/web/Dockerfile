@@ -1,26 +1,38 @@
-from rust:1-slim-bookworm as builder
+# Stage 1: Build the Angular 22 production bundle
+FROM node:26-alpine AS frontend-builder
+WORKDIR /frontend
 
-workdir /usr/src/app
+COPY frontend/package*.json ./
+RUN npm ci
 
-copy Cargo.toml Cargo.lock ./
-copy src ./src
+COPY frontend/ ./
+RUN npx ng build --configuration production --base-href ./
 
+# Stage 2: Build the Rust Axum release binary
+FROM rust:1-bookworm AS backend-builder
+WORKDIR /app
 
-run cargo build --release --locked
+COPY Cargo.toml Cargo.lock ./
+COPY migrations ./migrations
+COPY src ./src
+RUN cargo build --release
 
-#minimal runtime inage no compiler, no source code
-from debian:bookworm-slim as runtime
-arg APP_VERSION=local
-env APP_VERSION=${APP_VERSION} \
-    PORT=8000
+# Stage 3: Minimal non-root runtime image
+FROM debian:bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --shell /usr/sbin/nologin appuser
 
-run useradd --system --uid 10001 --no-create-home appuser
-copy --from=builder /usr/src/app/target/release/devops-rpi-web /usr/local/bin/devops-rpi-web
+WORKDIR /app
+COPY --from=backend-builder /app/target/release/devops-rpi-web /app/devops-rpi-web
+COPY --from=frontend-builder /frontend/dist/frontend/browser /app/static
 
-user appuser
-expose 8000
+USER appuser
+ENV STATIC_DIR=/app/static
+EXPOSE 8000
 
-healthcheck --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  cmd ["/usr/local/bin/devops-rpi-web", "--healthcheck"]
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8000/health || exit 1
 
-entrypoint ["/usr/local/bin/devops-rpi-web"]
+CMD ["/app/devops-rpi-web"]
