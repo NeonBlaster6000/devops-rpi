@@ -1,0 +1,47 @@
+<aside class="panel">
+  <h1>DevOps RPi Tetris</h1>
+
+  <div class="stats">
+    <div><span>Score</span><strong>{{ game.score() }}</strong></div>
+    <div><span>Lines</span><strong>{{ game.lines() }}</strong></div>
+    <div><span>Level</span><strong>{{ game.level() }}</strong></div>
+    <div class="preview-box">
+      <span>Next</span>
+      <div class="preview">
+        @for (row of game.nextShape(); track $index) {
+        <div class="preview-row">
+          @for (filled of row; track $index) {
+          <div [class]="filled ? 'mini piece-' + game.nextType() : 'mini empty'"></div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" (click)="game.start()">New Game</button>
+    @if (game.status() === 'playing' || game.status() === 'paused') {
+    <button type="button" class="secondary" (click)="game.togglePause()">
+      {{ game.status() === 'paused' ? 'Resume' : 'Pause' }}
+    </button>
+    }
+  </div>
+
+  <div class="controls">
+    <h3>Controls</h3>
+    <ul>
+      <li><strong>← / →</strong> or <strong>A / D</strong>: Move</li>
+      <li><strong>↑</strong> or <strong>W</strong>: Rotate</li>
+      <li><strong>↓</strong> or <strong>S</strong>: Soft drop</li>
+      <li><strong>Space</strong>: Hard drop</li>
+      <li><strong>P</strong>: Pause</li>
+    </ul>
+  </div>
+
+  @if (serverInfo(); as info) {
+  <footer class="meta">
+    Backend: <code>{{ info.version }}</code> · <code>{{ info.hostname }}</code>
+  </footer>
+  }
+</aside>

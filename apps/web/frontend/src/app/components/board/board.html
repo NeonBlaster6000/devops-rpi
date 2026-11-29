@@ -1,0 +1,31 @@
+<section class="board-wrap">
+  <div class="board">
+    @for (row of game.board(); track $index) {
+    @for (cell of row; track $index) {
+    <div [class]="cell ? 'cell piece-' + cell : 'cell'"></div>
+    }
+    }
+  </div>
+
+  @if (game.status() !== 'playing') {
+  <div class="overlay">
+    @if (game.status() === 'gameover') {
+    <h2>Game Over</h2>
+    <p>Final score: {{ game.score() }}</p>
+    } @else if (game.status() === 'paused') {
+    <h2>Paused</h2>
+    } @else {
+    <h2>Tetris</h2>
+    }
+
+    @if (game.status() === 'paused') {
+    <button type="button" (click)="game.togglePause()">Resume</button>
+    } @else {
+    <button type="button" (click)="game.start()">
+      {{ game.status() === 'gameover' ? 'Play Again' : 'Start Game' }}
+    </button>
+    }
+  </div>
+  }
+
+</section>

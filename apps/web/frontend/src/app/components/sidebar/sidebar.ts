@@ -1,0 +1,14 @@
+import { Component, inject, input } from '@angular/core';
+import { Tetris } from '../../services/tetris';
+import { ServerInfo } from '../../models/server-info';
+
+@Component({
+  selector: 'app-sidebar',
+  imports: [],
+  templateUrl: './sidebar.html',
+  styleUrl: './sidebar.css',
+})
+export class Sidebar {
+  readonly game = inject(Tetris);
+  readonly serverInfo = input<ServerInfo | null>(null);
+}

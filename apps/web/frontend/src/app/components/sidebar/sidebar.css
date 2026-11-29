@@ -1,0 +1,132 @@
+.panel {
+  width: 240px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.stats>div {
+  background: #0f172a;
+  padding: 0.6rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stats span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.stats strong {
+  font-size: 1.2rem;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.preview-row {
+  display: flex;
+  gap: 2px;
+}
+
+.mini {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.mini.empty {
+  background: transparent;
+}
+
+.piece-I {
+  background: #38bdf8;
+}
+
+.piece-O {
+  background: #facc15;
+}
+
+.piece-T {
+  background: #c084fc;
+}
+
+.piece-S {
+  background: #4ade80;
+}
+
+.piece-Z {
+  background: #f87171;
+}
+
+.piece-J {
+  background: #60a5fa;
+}
+
+.piece-L {
+  background: #fb923c;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.controls h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.controls ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  border-top: 1px solid #334155;
+  padding-top: 0.75rem;
+}
