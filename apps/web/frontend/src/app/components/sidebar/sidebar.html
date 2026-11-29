@@ -9,11 +9,11 @@
       <span>Next</span>
       <div class="preview">
         @for (row of game.nextShape(); track $index) {
-        <div class="preview-row">
-          @for (filled of row; track $index) {
-          <div [class]="filled ? 'mini piece-' + game.nextType() : 'mini empty'"></div>
-          }
-        </div>
+          <div class="preview-row">
+            @for (filled of row; track $index) {
+              <div [class]="filled ? 'mini piece-' + game.nextType() : 'mini empty'"></div>
+            }
+          </div>
         }
       </div>
     </div>
@@ -22,9 +22,29 @@
   <div class="actions">
     <button type="button" (click)="game.start()">New Game</button>
     @if (game.status() === 'playing' || game.status() === 'paused') {
-    <button type="button" class="secondary" (click)="game.togglePause()">
-      {{ game.status() === 'paused' ? 'Resume' : 'Pause' }}
-    </button>
+      <button type="button" class="secondary" (click)="game.togglePause()">
+        {{ game.status() === 'paused' ? 'Resume' : 'Pause' }}
+      </button>
+    }
+  </div>
+
+  <div class="leaderboard">
+    <h3>Top Scores</h3>
+    @if (leaderboard.loading() && leaderboard.scores().length === 0) {
+      <p class="muted">Loading...</p>
+    } @else if (leaderboard.error()) {
+      <p class="muted">{{ leaderboard.error() }}</p>
+    } @else if (leaderboard.scores().length === 0) {
+      <p class="muted">No scores yet.</p>
+    } @else {
+      <ol class="score-list">
+        @for (entry of leaderboard.scores(); track entry.id) {
+          <li>
+            <span class="name">{{ entry.player_name }}</span>
+            <strong class="pts">{{ entry.score }}</strong>
+          </li>
+        }
+      </ol>
     }
   </div>
 
@@ -40,8 +60,8 @@
   </div>
 
   @if (serverInfo(); as info) {
-  <footer class="meta">
-    Backend: <code>{{ info.version }}</code> · <code>{{ info.hostname }}</code>
-  </footer>
+    <footer class="meta">
+      Backend: <code>{{ info.version }}</code> · <code>{{ info.hostname }}</code>
+    </footer>
   }
 </aside>

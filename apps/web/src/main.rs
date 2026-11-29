@@ -1,19 +1,47 @@
-use std::env;
+mod db;
+mod handlers;
+mod models;
 
-use devops_rpi_web::{build_router, healthcheck, AppConfig};
+use axum::{routing::get, Router};
+use tokio::signal;
+
+#[tokio::main]
+async fn main() {
+    let pool = db::init_pool().await;
+
+    let app = Router::new()
+        .route("/health", get(handlers::health))
+        .route("/api/info", get(handlers::get_info))
+        .route(
+            "/api/scores",
+            get(handlers::list_scores).post(handlers::create_score),
+        )
+        .with_state(pool);
+
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:8000")
+        .await
+        .expect("Failed to bind port 8000");
+
+    println!("Listening on http://0.0.0.0:8000");
+    axum::serve(listener, app)
+        .with_graceful_shutdown(shutdown_signal())
+        .await
+        .expect("Server error");
+}
 
 async fn shutdown_signal() {
     let ctrl_c = async {
-        let _ = tokio::signal::ctrl_c().await;
+        signal::ctrl_c()
+            .await
+            .expect("Failed to install Ctrl+C handler");
     };
 
     #[cfg(unix)]
     let terminate = async {
-        if let Ok(mut sig) =
-            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
-        {
-            sig.recv().await;
-        }
+        signal::unix::signal(signal::unix::SignalKind::terminate())
+            .expect("Failed to install SIGTERM handler")
+            .recv()
+            .await;
     };
 
     #[cfg(not(unix))]
@@ -23,30 +51,5 @@ async fn shutdown_signal() {
         _ = ctrl_c => {},
         _ = terminate => {},
     }
-}
-
-async fn serve(config: AppConfig) {
-    let addr = format!("0.0.0.0:{}", config.port);
-    let listener = tokio::net::TcpListener::bind(&addr)
-        .await
-        .unwrap_or_else(|e| panic!("failed to bind {addr}: {e}"));
-
-    axum::serve(listener, build_router(config))
-        .with_graceful_shutdown(shutdown_signal())
-        .await
-        .expect("server error");
-}
-
-fn main() {
-    let config = AppConfig::from_env();
-
-    if env::args().any(|arg| arg == "--healthcheck") {
-        std::process::exit(healthcheck::run(config.port));
-    }
-
-    tokio::runtime::Builder::new_multi_thread()
-        .enable_all()
-        .build()
-        .expect("failed to build tokio runtime")
-        .block_on(serve(config));
+    println!("Shutting down cleanly...");
 }

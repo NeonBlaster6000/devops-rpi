@@ -10,3 +10,6 @@ backups/
 apps/web/frontend/node_modules/
 apps/web/frontend/.angular/
 apps/web/frontend/dist/
+
+# Rust
+target/

@@ -25,9 +25,14 @@ export class App {
       error: () => this.serverInfo.set(null),
     });
   }
-onKeyDown(event: KeyboardEvent): void {
-    const key = event.key.toLowerCase();
 
+  onKeyDown(event: KeyboardEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+      return;
+    }
+
+    const key = event.key.toLowerCase();
     if (['arrowleft', 'arrowright', 'arrowdown', 'arrowup', ' '].includes(key)) {
       event.preventDefault();
       if (document.activeElement instanceof HTMLElement) {
@@ -60,4 +65,4 @@ onKeyDown(event: KeyboardEvent): void {
         break;
     }
   }
-  }
+}

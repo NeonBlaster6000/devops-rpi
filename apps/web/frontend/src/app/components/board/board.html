@@ -1,31 +1,54 @@
 <section class="board-wrap">
   <div class="board">
     @for (row of game.board(); track $index) {
-    @for (cell of row; track $index) {
-    <div [class]="cell ? 'cell piece-' + cell : 'cell'"></div>
-    }
+      @for (cell of row; track $index) {
+        <div [class]="cell ? 'cell piece-' + cell : 'cell'"></div>
+      }
     }
   </div>
 
   @if (game.status() !== 'playing') {
-  <div class="overlay">
-    @if (game.status() === 'gameover') {
-    <h2>Game Over</h2>
-    <p>Final score: {{ game.score() }}</p>
-    } @else if (game.status() === 'paused') {
-    <h2>Paused</h2>
-    } @else {
-    <h2>Tetris</h2>
-    }
+    <div class="overlay">
+      @if (game.status() === 'gameover') {
+        <h2>Game Over</h2>
+        <p>Final score: {{ game.score() }}</p>
 
-    @if (game.status() === 'paused') {
-    <button type="button" (click)="game.togglePause()">Resume</button>
-    } @else {
-    <button type="button" (click)="game.start()">
-      {{ game.status() === 'gameover' ? 'Play Again' : 'Start Game' }}
-    </button>
-    }
-  </div>
+        @if (!submitted()) {
+          <form class="score-form" (submit)="submitScore($event)">
+            <input
+              type="text"
+              maxlength="20"
+              placeholder="Your name"
+              [value]="playerName()"
+              (input)="onNameInput($event)"
+              [disabled]="leaderboard.submitting()"
+            />
+            <button
+              type="submit"
+              [disabled]="!playerName().trim() || leaderboard.submitting()"
+            >
+              {{ leaderboard.submitting() ? 'Saving...' : 'Save Score' }}
+            </button>
+          </form>
+          @if (submitError()) {
+            <p class="error">{{ submitError() }}</p>
+          }
+        } @else {
+          <p class="saved">Score saved!</p>
+        }
+      } @else if (game.status() === 'paused') {
+        <h2>Paused</h2>
+      } @else {
+        <h2>Tetris</h2>
+      }
+
+      @if (game.status() === 'paused') {
+        <button type="button" (click)="game.togglePause()">Resume</button>
+      } @else {
+        <button type="button" (click)="game.start()">
+          {{ game.status() === 'gameover' ? 'Play Again' : 'Start Game' }}
+        </button>
+      }
+    </div>
   }
-
 </section>

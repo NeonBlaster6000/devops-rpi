@@ -1,12 +1,12 @@
 .panel {
-  width: 240px;
+  width: 260px;
   background: #1e293b;
   border: 1px solid #334155;
   border-radius: 12px;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .panel h1 {
@@ -20,7 +20,7 @@
   gap: 0.75rem;
 }
 
-.stats>div {
+.stats > div {
   background: #0f172a;
   padding: 0.6rem;
   border-radius: 8px;
@@ -61,33 +61,13 @@
   background: transparent;
 }
 
-.piece-I {
-  background: #38bdf8;
-}
-
-.piece-O {
-  background: #facc15;
-}
-
-.piece-T {
-  background: #c084fc;
-}
-
-.piece-S {
-  background: #4ade80;
-}
-
-.piece-Z {
-  background: #f87171;
-}
-
-.piece-J {
-  background: #60a5fa;
-}
-
-.piece-L {
-  background: #fb923c;
-}
+.piece-I { background: #38bdf8; }
+.piece-O { background: #facc15; }
+.piece-T { background: #c084fc; }
+.piece-S { background: #4ade80; }
+.piece-Z { background: #f87171; }
+.piece-J { background: #60a5fa; }
+.piece-L { background: #fb923c; }
 
 .actions {
   display: flex;
@@ -110,10 +90,43 @@ button.secondary {
   color: #f8fafc;
 }
 
+.leaderboard h3,
 .controls h3 {
   margin: 0 0 0.5rem;
   font-size: 0.9rem;
   color: #cbd5e1;
+}
+
+.score-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.score-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #cbd5e1;
+}
+
+.score-list .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-list .pts {
+  color: #38bdf8;
+}
+
+.muted {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
 }
 
 .controls ul {

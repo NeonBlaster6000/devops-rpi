@@ -21,49 +21,54 @@
   border-radius: 3px;
 }
 
-.piece-I {
-  background: #38bdf8;
-}
-
-.piece-O {
-  background: #facc15;
-}
-
-.piece-T {
-  background: #c084fc;
-}
-
-.piece-S {
-  background: #4ade80;
-}
-
-.piece-Z {
-  background: #f87171;
-}
-
-.piece-J {
-  background: #60a5fa;
-}
-
-.piece-L {
-  background: #fb923c;
-}
+.piece-I { background: #38bdf8; }
+.piece-O { background: #facc15; }
+.piece-T { background: #c084fc; }
+.piece-S { background: #4ade80; }
+.piece-Z { background: #f87171; }
+.piece-J { background: #60a5fa; }
+.piece-L { background: #fb923c; }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.88);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
 }
 
 .overlay h2,
 .overlay p {
   margin: 0;
+}
+
+.score-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 210px;
+  margin: 0.25rem 0;
+}
+
+.score-form input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.score-form input:focus {
+  outline: 2px solid #38bdf8;
+  border-color: transparent;
 }
 
 .overlay button {
@@ -74,4 +79,19 @@
   color: #0f172a;
   font-weight: 700;
   cursor: pointer;
+}
+
+.overlay button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.saved {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.error {
+  color: #f87171;
+  font-size: 0.85rem;
 }
