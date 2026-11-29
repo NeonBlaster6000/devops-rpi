@@ -3,8 +3,6 @@ services:
     image: ghcr.io/neonblaster6000/devops-rpi-web:latest
     build:
       context: .
-      args:
-        APP_VERSION: ${APP_VERSION:-local}
     container_name: devops-rpi-web
     restart: unless-stopped
     read_only: true
@@ -12,11 +10,56 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    depends_on:
+      web-db:
+        condition: service_healthy
     environment:
-      - PORT=8000
+      - APP_VERSION=${APP_VERSION:-prod}
+      - DATABASE_URL=postgres://${WEB_DB_USER:-tetris}:${WEB_DB_PASSWORD:?WEB_DB_PASSWORD must be set}@web-db:5432/${WEB_DB_NAME:-tetris}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
     networks:
       - proxy
+      - web_db
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web-db:
+    image: postgres:17-alpine
+    container_name: web-db
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Europe/Brussels}
+      - POSTGRES_USER=${WEB_DB_USER:-tetris}
+      - POSTGRES_PASSWORD=${WEB_DB_PASSWORD:?WEB_DB_PASSWORD must be set}
+      - POSTGRES_DB=${WEB_DB_NAME:-tetris}
+    volumes:
+      - web_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - web_db
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  web_db_data:
 
 networks:
   proxy:
     external: true
+  web_db:
+    internal: true
