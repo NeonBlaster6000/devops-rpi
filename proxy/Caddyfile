@@ -1,49 +1,47 @@
-:80 {
-
 (authelia) {
-	forward_auth authelia:9091 {
-		uri /auth/api/authz/forward-auth
-		header_up X-Forwarded-Proto https
-		header_up X-Forwarded-Host {host}
-		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
-	}
+forward_auth authelia:9091 {
+uri /auth/api/authz/forward-auth
+header_up X-Forwarded-Proto https
+header_up X-Forwarded-Host {host}
+copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+}
 }
 
+:80 {
 handle /auth* {
-	reverse_proxy authelia:9091 {
-		header_up X-Forwarded-Proto https
-	}
+reverse_proxy authelia:9091 {
+header_up X-Forwarded-Proto https
+}
 }
 
-# Example for a protected route:
-handle /grafana* {
-	import authelia
-	reverse_proxy grafana:3000
+redir /app /app/ 308
+handle_path /app/* {
+reverse_proxy devops-rpi-web:8000
 }
-	redir /app /app/ 308
-	handle_path /app/* {
-	reverse_proxy devops-rpi-web:8000
+
+handle /monitoring* {
+import authelia
+reverse_proxy grafana:3000
 }
-	handle /monitoring* {
-		reverse_proxy grafana:3000
-	
-	}
-	redir /bookmarks /bookmarks/ 308
-	handle /bookmarks/* {
-		reverse_proxy linkding:9090 {
-			header_up X-Forwarded-Proto https
-		}
-	}
 
-	redir /files /files/ 308
-	handle /files/* {
-		reverse_proxy copyparty:3923 {
-			header_up X-Forwarded-Proto https
-		}
-	}
+redir /bookmarks /bookmarks/ 308
+handle /bookmarks/* {
+import authelia
+reverse_proxy linkding:9090 {
+header_up X-Forwarded-Proto https
+}
+}
 
-	handle {
-		root * /srv/site
-		file_server
-	}
+redir /files /files/ 308
+handle /files/* {
+import authelia
+reverse_proxy copyparty:3923 {
+header_up X-Forwarded-Proto https
+}
+}
+
+handle {
+root * /srv/site
+file_server
+}
 }
