@@ -1,6 +1,6 @@
 services:
   copyparty:
-    image: copyparty/ac:latest
+    image: copyparty/ac@sha256:75c58da287339fc4fd93974b4f19b72a2e7efe5431edf405b4b3295f0662a711 # v1.20.28
     container_name: copyparty
     restart: unless-stopped
     environment:
