@@ -1,0 +1,41 @@
+theme: 'dark'
+
+server:
+  address: 'tcp://0.0.0.0:9091/auth'
+
+log:
+  level: 'info'
+
+totp:
+  issuer: 'byfirebyforce.tail77c3dd.ts.net'
+
+authentication_backend:
+  password_reset:
+    disable: true
+  file:
+    path: '/secrets/users_database.yml'
+
+access_control:
+  default_policy: 'deny'
+  rules:
+    - domain: 'byfirebyforce.tail77c3dd.ts.net'
+      policy: 'one_factor'
+
+session:
+  cookies:
+    - domain: 'byfirebyforce.tail77c3dd.ts.net'
+      authelia_url: 'https://byfirebyforce.tail77c3dd.ts.net/auth'
+      default_redirection_url: 'https://byfirebyforce.tail77c3dd.ts.net/'
+
+regulation:
+  max_retries: 5
+  find_time: '2m'
+  ban_time: '5m'
+
+storage:
+  local:
+    path: '/data/db.sqlite3'
+
+notifier:
+  filesystem:
+    filename: '/data/notification.txt'

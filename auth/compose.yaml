@@ -1,0 +1,23 @@
+services:
+  authelia:
+    image: authelia/authelia:4.39
+    container_name: authelia
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Brussels
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE: /secrets/jwt_secret
+      AUTHELIA_SESSION_SECRET_FILE: /secrets/session_secret
+      AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE: /secrets/storage_encryption_key
+    volumes:
+      - ./config:/config:ro
+      - ./secrets:/secrets:ro
+      - authelia_data:/data
+    networks:
+      - proxy
+
+volumes:
+  authelia_data:
+
+networks:
+  proxy:
+    external: true
