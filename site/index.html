@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +19,11 @@
       --ok: #4ade80;
       --sky: #7dd3fc;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top, #1c2541 0%, var(--bg) 60%);
@@ -28,33 +33,65 @@
       padding: 0 1.25rem 3rem;
       line-height: 1.6;
     }
+
     header {
       border-bottom: 2px solid var(--gold);
       padding-bottom: 1.25rem;
       margin-bottom: 1.5rem;
     }
+
     .hero-top {
       display: flex;
       align-items: center;
       gap: 1.25rem;
       flex-wrap: wrap;
     }
+
     .jolly-roger {
       width: 92px;
       height: 92px;
       flex-shrink: 0;
       filter: drop-shadow(0 4px 12px rgba(245, 183, 0, 0.25));
     }
-    h1 { color: var(--gold); margin: 0 0 0.25rem; font-size: 1.85rem; }
-    h2 { color: var(--gold); margin: 0; font-size: 1.25rem; }
-    h3 { color: #fde047; margin: 0 0 0.35rem; font-size: 1rem; }
+
+    h1 {
+      color: var(--gold);
+      margin: 0 0 0.25rem;
+      font-size: 1.85rem;
+    }
+
+    h2 {
+      color: var(--gold);
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    h3 {
+      color: #fde047;
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    h4 {
+      color: var(--sky);
+      margin: 0.75rem 0 0.2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .section-head {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       margin-bottom: 0.65rem;
     }
-    .subtitle { color: var(--muted); margin: 0; }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+    }
+
     .quote {
       border-left: 4px solid var(--red);
       padding: 0.55rem 1rem;
@@ -63,18 +100,21 @@
       font-style: italic;
       margin: 1rem 0 0;
     }
+
     .banner-wrap {
       margin-top: 1rem;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
     }
+
     .banner-wrap img {
       display: block;
       width: 100%;
       max-height: 260px;
       object-fit: cover;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -82,9 +122,11 @@
       padding: 1.25rem 1.5rem;
       margin: 1.25rem 0;
     }
-    .diagram {
+
+    .diagram,
+    pre.codeblock {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       line-height: 1.45;
       background: #060b19;
       border: 1px solid var(--border);
@@ -93,24 +135,74 @@
       border-radius: 8px;
       overflow-x: auto;
       white-space: pre;
+      margin: 0.65rem 0 1rem;
     }
+
+    pre.codeblock {
+      color: #e2e8f0;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 0.9rem;
       margin-top: 0.75rem;
     }
+
     .subcard {
       background: var(--card-inner);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1.1rem;
     }
-    .subcard p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
-    th, td { text-align: left; padding: 0.7rem 0.55rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { color: var(--gold); font-size: 0.9rem; }
-    td { font-size: 0.93rem; }
+
+    .subcard p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .service-doc {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .service-doc p {
+      margin: 0 0 0.45rem;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+
+    .service-doc p:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.7rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    td {
+      font-size: 0.93rem;
+    }
+
     .crew-cell {
       display: flex;
       align-items: center;
@@ -119,6 +211,7 @@
       color: #fde047;
       white-space: nowrap;
     }
+
     .crew-emblem {
       width: 38px;
       height: 38px;
@@ -128,8 +221,17 @@
       border-radius: 8px;
       padding: 3px;
     }
-    a { color: var(--sky); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
+
+    a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
     .badge {
       display: inline-block;
       padding: 0.15rem 0.55rem;
@@ -138,8 +240,17 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .public { background: #064e3b; color: var(--ok); }
-    .sso { background: #1e3a8a; color: #93c5fd; }
+
+    .public {
+      background: #064e3b;
+      color: var(--ok);
+    }
+
+    .sso {
+      background: #1e3a8a;
+      color: #93c5fd;
+    }
+
     code {
       background: #060b19;
       padding: 0.15rem 0.35rem;
@@ -147,8 +258,19 @@
       font-size: 0.88em;
       color: #e2e8f0;
     }
-    ul { padding-left: 1.25rem; margin-bottom: 0; }
-    li { margin-bottom: 0.45rem; }
+
+    ul,
+    ol {
+      padding-left: 1.35rem;
+      margin: 0.5rem 0 0;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -157,23 +279,26 @@
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="hero-top">
       <!-- Straw Hat Pirates Jolly Roger -->
       <svg class="jolly-roger" viewBox="0 0 120 120" role="img" aria-label="Straw Hat Pirates Jolly Roger">
-        <!-- Crossbones -->
         <g stroke="#f1f5f9" stroke-width="8" stroke-linecap="round">
           <line x1="22" y1="26" x2="98" y2="98" />
           <line x1="98" y1="26" x2="22" y2="98" />
         </g>
         <g fill="#f1f5f9">
-          <circle cx="19" cy="23" r="5.5" /><circle cx="25" cy="19" r="5.5" />
-          <circle cx="101" cy="23" r="5.5" /><circle cx="95" cy="19" r="5.5" />
-          <circle cx="19" cy="101" r="5.5" /><circle cx="25" cy="105" r="5.5" />
-          <circle cx="101" cy="101" r="5.5" /><circle cx="95" cy="105" r="5.5" />
+          <circle cx="19" cy="23" r="5.5" />
+          <circle cx="25" cy="19" r="5.5" />
+          <circle cx="101" cy="23" r="5.5" />
+          <circle cx="95" cy="19" r="5.5" />
+          <circle cx="19" cy="101" r="5.5" />
+          <circle cx="25" cy="105" r="5.5" />
+          <circle cx="101" cy="101" r="5.5" />
+          <circle cx="95" cy="105" r="5.5" />
         </g>
-        <!-- Skull -->
         <circle cx="60" cy="61" r="23" fill="#f1f5f9" />
         <rect x="46" y="74" width="28" height="16" rx="6" fill="#f1f5f9" />
         <line x1="46" y1="81" x2="74" y2="81" stroke="#0b132b" stroke-width="2" />
@@ -183,7 +308,6 @@
         <circle cx="51" cy="63" r="5.5" fill="#0b132b" />
         <circle cx="69" cy="63" r="5.5" fill="#0b132b" />
         <polygon points="60,68 57.5,73 62.5,73" fill="#0b132b" />
-        <!-- Straw Hat -->
         <path d="M36 49 C36 29, 84 29, 84 49 Z" fill="#f5b700" />
         <rect x="36" y="43.5" width="48" height="5.5" fill="#e63946" />
         <ellipse cx="60" cy="50" rx="44" ry="7" fill="#f5b700" stroke="#b45309" stroke-width="1.5" />
@@ -191,18 +315,21 @@
 
       <div>
         <h1>Thousand Sunny &mdash; DevOps Raspberry Pi 5</h1>
-        <p class="subtitle">Self-hosted on Ubuntu Server (arm64) on a Raspberry Pi 5 (8&nbsp;GB), managed declaratively via Git from NixOS.</p>
+        <p class="subtitle">Self-hosted on Ubuntu Server (arm64) on a Raspberry Pi 5 (8&nbsp;GB), managed declaratively
+          via Git from NixOS.</p>
       </div>
     </div>
 
-    <div class="quote">"The self-hosted One Piece is real!" &mdash; Public HTTPS from a student dorm with zero open router ports.</div>
+    <div class="quote">"The self-hosted One Piece is real!" &mdash; Public HTTPS from a student dorm with zero open
+      router ports.</div>
 
-    <!-- Optional local banner image: drop site/assets/thousand-sunny.png to display -->
     <div class="banner-wrap">
-      <img src="/assets/thousand-sunny.png" alt="Thousand Sunny Pirate Ship" onerror="this.parentElement.style.display='none'" />
+      <img src="/assets/thousand-sunny.png" alt="Thousand Sunny Pirate Ship"
+        onerror="this.parentElement.style.display='none'" />
     </div>
   </header>
 
+  <!-- OVERVIEW TABLE -->
   <div class="card">
     <div class="section-head">
       <h2>Crew Manifest (5 Public Services + SSO)</h2>
@@ -215,17 +342,17 @@
           <th>Route</th>
           <th>Service</th>
           <th>Access</th>
-          <th>Why It Exists</th>
+          <th>Summary</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>
             <div class="crew-cell">
-              <!-- Usopp: Kabuto Slingshot & Sniper Goggles -->
               <svg class="crew-emblem" viewBox="0 0 48 48" aria-hidden="true">
                 <circle cx="24" cy="24" r="19" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="4 3" />
-                <path d="M24 41 V25 L14 12 M24 25 L34 12" fill="none" stroke="#a3e635" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M24 41 V25 L14 12 M24 25 L34 12" fill="none" stroke="#a3e635" stroke-width="3.5"
+                  stroke-linecap="round" />
                 <line x1="14" y1="13" x2="34" y2="13" stroke="#f5b700" stroke-width="2" />
                 <circle cx="24" cy="24" r="4" fill="#e63946" />
               </svg>
@@ -233,14 +360,13 @@
             </div>
           </td>
           <td><a href="/"><code>/</code></a></td>
-          <td>Static Info Page</td>
+          <td>Static Documentation Page</td>
           <td><span class="badge public">Public</span></td>
-          <td>Architecture overview, network diagram, and operational runbook summary for this setup.</td>
+          <td>Service documentation, architecture diagram, and reproducible deployment guide.</td>
         </tr>
         <tr>
           <td>
             <div class="crew-cell">
-              <!-- Luffy: Straw Hat Emblem -->
               <svg class="crew-emblem" viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M12 27 C12 14, 36 14, 36 27 Z" fill="#f5b700" />
                 <rect x="12" y="23" width="24" height="4" fill="#e63946" />
@@ -252,12 +378,12 @@
           <td><a href="/app/"><code>/app/</code></a></td>
           <td>Custom Tetris Web App + PostgreSQL</td>
           <td><span class="badge public">Public</span></td>
-          <td>Self-written web application with a persistent PostgreSQL leaderboard (<code>web-db</code>), built and deployed automatically via GitHub Actions.</td>
+          <td>Self-written web app with a persistent PostgreSQL leaderboard (<code>web-db</code>), built via GitHub
+            Actions.</td>
         </tr>
         <tr>
           <td>
             <div class="crew-cell">
-              <!-- Nico Robin: Poneglyph & Hana Hana Petals -->
               <svg class="crew-emblem" viewBox="0 0 48 48" aria-hidden="true">
                 <rect x="11" y="11" width="26" height="26" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2" />
                 <path d="M17 18 H31 M17 24 H27 M17 30 H31" stroke="#f5b700" stroke-width="2" stroke-linecap="round" />
@@ -270,12 +396,11 @@
           <td><a href="/bookmarks/"><code>/bookmarks/</code></a></td>
           <td>Linkding + PostgreSQL</td>
           <td><span class="badge sso">Authelia SSO</span></td>
-          <td>Self-hosted bookmark archive for documentation, papers, and DevOps references backed by an isolated PostgreSQL database (<code>linkding-db</code>).</td>
+          <td>Self-hosted bookmark archive backed by an isolated PostgreSQL database (<code>linkding-db</code>).</td>
         </tr>
         <tr>
           <td>
             <div class="crew-cell">
-              <!-- Nami: Tangerine & Pinwheel -->
               <svg class="crew-emblem" viewBox="0 0 48 48" aria-hidden="true">
                 <circle cx="22" cy="27" r="12" fill="#fb923c" />
                 <path d="M22 15 C24 9, 31 9, 32 14 C27 16, 24 16, 22 15 Z" fill="#4ade80" />
@@ -292,14 +417,14 @@
           <td><a href="/files/"><code>/files/</code></a></td>
           <td>Copyparty</td>
           <td><span class="badge sso">Authelia SSO</span></td>
-          <td>Lightweight personal cloud drive for syncing course PDFs, notes, and lab files across devices without third-party storage.</td>
+          <td>Lightweight personal file server for syncing course PDFs, notes, and lab files across devices.</td>
         </tr>
         <tr>
           <td>
             <div class="crew-cell">
-              <!-- Chopper: Pink Hat & Medical Cross -->
               <svg class="crew-emblem" viewBox="0 0 48 48" aria-hidden="true">
-                <path d="M9 22 L5 15 M9 19 L12 14 M39 22 L43 15 M39 19 L36 14" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M9 22 L5 15 M9 19 L12 14 M39 22 L43 15 M39 19 L36 14" stroke="#d97706" stroke-width="2.5"
+                  stroke-linecap="round" />
                 <rect x="14" y="11" width="20" height="19" rx="3" fill="#f472b6" />
                 <ellipse cx="24" cy="30" rx="16" ry="4" fill="#f472b6" />
                 <rect x="22" y="15" width="4" height="11" fill="#ffffff" />
@@ -311,12 +436,11 @@
           <td><a href="/monitoring/"><code>/monitoring/</code></a></td>
           <td>Grafana + Prometheus + Node Exporter</td>
           <td><span class="badge sso">Authelia SSO</span></td>
-          <td>Real-time telemetry for Raspberry Pi 5 CPU load, SoC temperature, memory usage, disk I/O, and container uptime.</td>
+          <td>Real-time telemetry for Raspberry Pi 5 CPU, SoC temperature, memory, disk I/O, and uptime.</td>
         </tr>
         <tr>
           <td>
             <div class="crew-cell">
-              <!-- Jinbe: Sun Pirates Emblem -->
               <svg class="crew-emblem" viewBox="0 0 48 48" aria-hidden="true">
                 <g fill="#e63946">
                   <polygon points="24,4 27,13 21,13" />
@@ -337,23 +461,141 @@
           <td><a href="/auth/"><code>/auth/</code></a></td>
           <td>Authelia Identity Provider</td>
           <td><span class="badge public">Login Portal</span></td>
-          <td>Centralized authentication with Argon2id password hashing and single sign-on via Caddy <code>forward_auth</code>.</td>
+          <td>Centralized authentication with Argon2id hashing and single sign-on via Caddy <code>forward_auth</code>.
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="card">
+  <!-- SECTION 1: SERVICES DEEP DIVE -->
+  <div class="card" id="services">
     <div class="section-head">
-      <!-- Thousand Sunny Lion Figurehead Emblem -->
+      <h2>1. Services</h2>
+    </div>
+    <p class="subtitle">Detailed breakdown of every service in the stack: its general purpose, personal motivation, and
+      technical configuration.</p>
+
+    <div class="service-doc">
+      <h3>Caddy Reverse Proxy &amp; Static Site (<code>/</code>)</h3>
+      <h4>General Purpose</h4>
+      <p>Caddy is a modern HTTP web server and reverse proxy that routes incoming requests by URL path to the
+        appropriate backend container and serves the static documentation page at <code>/</code>.</p>
+      <h4>Motivation</h4>
+      <p>I chose Caddy over Nginx and Traefik because its <code>Caddyfile</code> syntax is concise, readable, and
+        natively supports <code>forward_auth</code> in a few lines without complex boilerplate or Docker socket exposure
+        (which Traefik often requires).</p>
+      <h4>Technical Notes</h4>
+      <p>Caddy binds exclusively to <code>127.0.0.1:8080</code> on the host so it is unreachable from the dorm LAN and
+        only accepts traffic proxied by Tailscale Funnel. The <code>site/</code> directory is bind-mounted read-only
+        (<code>/srv/site:ro</code>), so updating documentation only requires a <code>git pull</code>. Caddy joins the
+        shared <code>proxy</code> Docker network to reach frontend containers while remaining isolated from backend
+        databases.</p>
+    </div>
+
+    <div class="service-doc">
+      <h3>Authelia Identity Provider (<code>/auth/</code>)</h3>
+      <h4>General Purpose</h4>
+      <p>Authelia is a lightweight open-source authentication and authorization server that provides a unified login
+        portal and Single Sign-On (SSO) for self-hosted web applications.</p>
+      <h4>Motivation</h4>
+      <p>Exposing personal tools like file storage, bookmarks, and server metrics directly to the internet is risky, and
+        maintaining separate logins for every app is tedious. I chose Authelia over heavier enterprise suites like
+        Keycloak or Authentik because it uses minimal RAM on a Raspberry Pi 5 and integrates cleanly with Caddy's
+        <code>forward_auth</code>.
+      </p>
+      <h4>Technical Notes</h4>
+      <p>Authelia listens internally on port <code>9091</code> and is reached via <code>/auth/</code>. User credentials
+        are stored in <code>auth/secrets/users_database.yml</code> (mounted outside Git, <code>chmod 600</code>) using
+        salted <strong>Argon2id</strong> hashes, and <code>configuration.yml</code> is mounted read-only
+        (<code>:ro</code>). Session cookies are scoped to <code>byfirebyforce.tail77c3dd.ts.net</code>, so
+        authenticating once unlocks <code>/bookmarks/</code>, <code>/files/</code>, and <code>/monitoring/</code>.
+        Built-in regulation temporarily bans repeated failed login attempts.</p>
+    </div>
+
+    <div class="service-doc">
+      <h3>Custom Tetris Web App + PostgreSQL (<code>/app/</code>)</h3>
+      <h4>General Purpose</h4>
+      <p>A self-written browser-based Tetris web application backed by a PostgreSQL database (<code>web-db</code>) that
+        stores player high scores and leaderboard entries.</p>
+      <h4>Motivation</h4>
+      <p>Beyond hosting off-the-shelf tools, I wanted a custom application in the stack to demonstrate a complete CI/CD
+        workflow—from writing code and building an <code>arm64</code> container image in GitHub Actions to deploying it
+        cleanly onto the Raspberry Pi.</p>
+      <h4>Technical Notes</h4>
+      <p>The application container (<code>devops-rpi-web</code>) listens on port <code>8000</code> and is routed
+        publicly under <code>/app/</code> by Caddy. It connects to <code>web-db</code> (PostgreSQL 17) over a dedicated,
+        private Docker network (<code>web_default</code>, marked <code>internal: true</code>) with no host ports
+        published and no internet egress for the database.</p>
+    </div>
+
+    <div class="service-doc">
+      <h3>Linkding + PostgreSQL (<code>/bookmarks/</code>)</h3>
+      <h4>General Purpose</h4>
+      <p>Linkding is a minimalist, self-hosted bookmark manager with tagging, full-text search, and automatic page
+        archiving.</p>
+      <h4>Motivation</h4>
+      <p>I use Linkding to keep DevOps documentation, Linux guides, and university references synchronized across my
+        NixOS laptop and phone without relying on browser-vendor cloud sync. I chose Linkding over heavier alternatives
+        like Wallabag or Karakeep because it is fast, low-memory, and focused purely on clean bookmark organization.</p>
+      <h4>Technical Notes</h4>
+      <p>Linkding runs on port <code>9090</code> behind Caddy's <code>forward_auth</code> middleware (Authelia SSO) and
+        stores its data in a dedicated PostgreSQL 16.6 container (<code>linkding-db</code>) on an isolated
+        <code>internal: true</code> network (<code>bookmarks_default</code>). Even if another public container were
+        compromised, <code>linkding-db</code> is unreachable from outside this stack.
+      </p>
+    </div>
+
+    <div class="service-doc">
+      <h3>Copyparty File Server (<code>/files/</code>)</h3>
+      <h4>General Purpose</h4>
+      <p>Copyparty is a portable, single-process web file server supporting drag-and-drop uploads, resumable transfers,
+        directory indexing, and media previews.</p>
+      <h4>Motivation</h4>
+      <p>I needed a personal cloud drive to transfer course PDFs, lab scripts, and notes between devices without
+        third-party cloud providers. I chose Copyparty over Nextcloud or OwnCloud because Nextcloud is resource-heavy
+        and complex to maintain on a Pi, whereas Copyparty runs in a tiny memory footprint with instant startup.</p>
+      <h4>Technical Notes</h4>
+      <p>Copyparty listens on port <code>3923</code> behind Caddy's <code>forward_auth</code> (Authelia SSO) under
+        <code>/files/</code> and mounts persistent host/volume storage for uploaded files. As defense in depth, it also
+        enforces its own account password (<code>COPYPARTY_PASSWORD</code> injected via <code>.env</code>).
+      </p>
+    </div>
+
+    <div class="service-doc">
+      <h3>Monitoring Stack: Grafana + Prometheus + Node Exporter (<code>/monitoring/</code>)</h3>
+      <h4>General Purpose</h4>
+      <p>An observability stack where Node Exporter collects Linux hardware metrics, Prometheus scrapes and stores them
+        as time-series data, and Grafana visualizes them in dashboards.</p>
+      <h4>Motivation</h4>
+      <p>Running an always-on Raspberry Pi 5 in a dorm room requires visibility into SoC temperature, CPU load, RAM
+        pressure, and disk space (especially for backups and Docker logs). The Prometheus + Grafana ecosystem is the
+        industry standard for DevOps telemetry and gives immediate insight into host health.</p>
+      <h4>Technical Notes</h4>
+      <p>Grafana listens on port <code>3000</code> with its root URL configured for the <code>/monitoring/</code>
+        subpath and sits behind Authelia SSO. Prometheus and Node Exporter stay strictly internal on
+        <code>monitoring_default</code> and are never exposed through Caddy.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: TRAFFIC FLOW & DEPLOYMENT -->
+  <div class="card" id="deployment">
+    <div class="section-head">
       <svg width="46" height="46" viewBox="0 0 100 100" role="img" aria-label="Thousand Sunny Lion Figurehead">
         <g fill="#f59e0b">
-          <circle cx="50" cy="14" r="11" /><circle cx="68" cy="19" r="11" />
-          <circle cx="81" cy="32" r="11" /><circle cx="86" cy="50" r="11" />
-          <circle cx="81" cy="68" r="11" /><circle cx="68" cy="81" r="11" />
-          <circle cx="50" cy="86" r="11" /><circle cx="32" cy="81" r="11" />
-          <circle cx="19" cy="68" r="11" /><circle cx="14" cy="50" r="11" />
-          <circle cx="19" cy="32" r="11" /><circle cx="32" cy="19" r="11" />
+          <circle cx="50" cy="14" r="11" />
+          <circle cx="68" cy="19" r="11" />
+          <circle cx="81" cy="32" r="11" />
+          <circle cx="86" cy="50" r="11" />
+          <circle cx="81" cy="68" r="11" />
+          <circle cx="68" cy="81" r="11" />
+          <circle cx="50" cy="86" r="11" />
+          <circle cx="32" cy="81" r="11" />
+          <circle cx="19" cy="68" r="11" />
+          <circle cx="14" cy="50" r="11" />
+          <circle cx="19" cy="32" r="11" />
+          <circle cx="32" cy="19" r="11" />
         </g>
         <circle cx="50" cy="50" r="28" fill="#fde047" stroke="#b45309" stroke-width="2" />
         <circle cx="40" cy="45" r="4" fill="#0b132b" />
@@ -361,44 +603,100 @@
         <polygon points="50,51 45,56 55,56" fill="#e63946" />
         <path d="M41 61 Q50 68 59 61" fill="none" stroke="#0b132b" stroke-width="3" stroke-linecap="round" />
       </svg>
-      <h2>Grand Line Navigation (Traffic Flow &amp; Network Isolation)</h2>
+      <h2>2. Deployment &amp; Reproducibility</h2>
     </div>
+
     <div class="diagram">Internet (HTTPS :443)
-   |
-   v
-Tailscale Funnel (terminates public TLS for byfirebyforce.tail77c3dd.ts.net)
-   |
-   v
-Caddy Reverse Proxy (127.0.0.1:8080 -&gt; container :80)
-   |-- /auth/*        -&gt; Authelia (:9091) [Identity Provider]
-   |-- /              -&gt; Static Site (/srv/site) [Public]
-   |-- /app/*         -&gt; devops-rpi-web (:8000) [Public] ----&gt; [web_default] -------&gt; web-db (Postgres 17, internal)
-   |-- /bookmarks/*   -&gt; [forward_auth] -&gt; linkding (:9090) -&gt; [bookmarks_default] -&gt; linkding-db (Postgres 16.6, internal)
-   |-- /files/*       -&gt; [forward_auth] -&gt; copyparty (:3923)
-   +-- /monitoring/*  -&gt; [forward_auth] -&gt; grafana (:3000) -&gt; [monitoring_default] -&gt; prometheus + node-exporter</div>
-    <ul>
-      <li><strong>Zero Exposed Router Ports (UFW + Tailscale Funnel):</strong> Dorm CGNAT is bypassed cleanly via Tailscale Funnel; UFW blocks all incoming LAN traffic except SSH (<code>22/tcp</code>).</li>
-      <li><strong>Centralized SSO Middleware:</strong> Protected routes invoke Caddy's <code>forward_auth</code> snippet against <code>authelia:9091</code> before forwarding requests upstream.</li>
-      <li><strong>Strict Database Isolation:</strong> Neither <code>web-db</code> nor <code>linkding-db</code> publishes host ports or joins the <code>proxy</code> network&mdash;they live exclusively on private backend networks.</li>
-    </ul>
+      |
+      v
+      Tailscale Funnel (terminates public TLS for byfirebyforce.tail77c3dd.ts.net)
+      |
+      v
+      Caddy Reverse Proxy (127.0.0.1:8080 -&gt; container :80)
+      |-- /auth/* -&gt; Authelia (:9091) [Identity Provider]
+      |-- / -&gt; Static Site (/srv/site) [Public]
+      |-- /app/* -&gt; devops-rpi-web (:8000) [Public] ----&gt; [web_default] -------&gt; web-db (Postgres 17, internal)
+      |-- /bookmarks/* -&gt; [forward_auth] -&gt; linkding (:9090) -&gt; [bookmarks_default] -&gt; linkding-db (Postgres
+      16.6, internal)
+      |-- /files/* -&gt; [forward_auth] -&gt; copyparty (:3923)
+      +-- /monitoring/* -&gt; [forward_auth] -&gt; grafana (:3000) -&gt; [monitoring_default] -&gt; prometheus +
+      node-exporter</div>
+
+    <h3>Public Exposure &amp; Host Security</h3>
+    <p>Because the Raspberry Pi 5 runs inside a student dorm network behind Carrier-Grade NAT (CGNAT) with no router
+      port-forwarding access, public HTTPS is provided via <strong>Tailscale Funnel</strong>. The Tailscale daemon
+      maintains an outbound WireGuard tunnel, automatically provisions and renews a public TLS certificate for
+      <code>byfirebyforce.tail77c3dd.ts.net</code>, terminates TLS on the host, and forwards plain HTTP exclusively to
+      Caddy on <code>127.0.0.1:8080</code>. On the dorm LAN itself, <strong>UFW</strong> enforces a default-deny
+      incoming policy with only SSH (<code>22/tcp</code>) allowed.
+    </p>
+
+    <h3>CI/CD Pipeline &amp; GitOps Workflow</h3>
+    <p>All infrastructure configuration (<code>compose.yaml</code> files, <code>Caddyfile</code>, Authelia config,
+      Prometheus/Grafana configs, static site, and operational scripts) is managed declaratively in Git from a NixOS
+      workstation and pulled onto the Pi with <code>git pull --ff-only</code>. For the custom Tetris application
+      (<code>/app/</code>), pushing changes to <code>main</code> triggers a <strong>GitHub Actions</strong> workflow
+      that builds an <code>arm64</code> Docker image and publishes it to GitHub Container Registry
+      (<code>ghcr.io/neonblaster6000/devops-rpi-web</code>). Deploying an app update on the Pi only requires pulling the
+      new image and recreating the container.</p>
+
+    <h3>Step-by-Step Reproduction Guide</h3>
+    <p>Given the source repository, anyone can reproduce this deployment on an Ubuntu Server
+      (<code>arm64</code>/<code>amd64</code>) host with Docker Engine, Docker Compose, UFW, and Tailscale installed:</p>
+    <ol>
+      <li><strong>Clone the repository and configure host firewall:</strong>
+        <pre class="codeblock">git clone &lt;repo-url&gt; ~/devops-rpi &amp;&amp; cd ~/devops-rpi
+          sudo ufw default deny incoming &amp;&amp; sudo ufw allow 22/tcp &amp;&amp; sudo ufw enable</pre>
+      </li>
+      <li><strong>Create the shared proxy network and local secrets</strong> (excluded from Git via
+        <code>.gitignore</code>):
+        <pre class="codeblock">docker network create proxy
+          cp .env.example .env &amp;&amp; chmod 600 .env # fill in database &amp; service passwords</pre>
+      </li>
+      <li><strong>Generate an Argon2id password hash for Authelia</strong> and save it in
+        <code>auth/secrets/users_database.yml</code> (<code>chmod 600</code>):
+        <pre class="codeblock">docker run --rm authelia/authelia:4.39.28 authelia crypto hash generate argon2</pre>
+      </li>
+      <li><strong>Start all Docker Compose stacks</strong> (external images are pinned by version/SHA-256 digest):
+        <pre class="codeblock">for stack in proxy auth web bookmarks files monitoring; do
+          (cd "$stack" &amp;&amp; docker compose up -d)
+          done</pre>
+      </li>
+      <li><strong>Expose Caddy publicly via Tailscale Funnel:</strong>
+        <pre class="codeblock">sudo tailscale up
+          sudo tailscale funnel --bg 8080</pre>
+      </li>
+      <li><strong>Verify health and enable nightly backups:</strong> Confirm all containers are running with
+        <code>docker ps</code>, verify Funnel with <code>tailscale funnel status</code>, and schedule
+        <code>scripts/backup.sh</code> in <code>crontab -e</code> (<code>0 3 * * *</code>).
+      </li>
+    </ol>
   </div>
 
+  <!-- SECTION 3: OPERATIONS & HYGIENE -->
   <div class="card">
     <div class="section-head">
-      <h2>Shipwright Hygiene, Backups &amp; Automation</h2>
+      <h2>3. Operations, Backups &amp; Container Hygiene</h2>
     </div>
     <div class="grid">
       <div class="subcard">
         <h3>Automated Backups &amp; Verified Restores</h3>
-        <p>A nightly cron job (<code>03:00</code>) runs <code>scripts/backup.sh</code>: online <code>pg_dump</code> exports for <code>web-db</code> and <code>linkding-db</code>, tarballs of all stateful volumes and untracked secrets, SHA-256 checksums, and 14-day retention. Restores are verified end-to-end with <code>scripts/verify-restore.sh</code>.</p>
-      </div>
-      <div class="subcard">
-        <h3>Declarative GitOps &amp; CI/CD</h3>
-        <p>All Compose stacks, Caddy rules, Authelia config, and scripts live in Git. Pushing changes to <code>main</code> builds and publishes the custom web app image to GHCR via GitHub Actions.</p>
+        <p>A nightly cron job (<code>03:00</code>) runs <code>scripts/backup.sh</code>: online <code>pg_dump</code>
+          exports for <code>web-db</code> and <code>linkding-db</code>, tarballs of stateful volumes and untracked
+          secrets, SHA-256 checksums, and 14-day retention. Restores are verified in an isolated container via
+          <code>scripts/verify-restore.sh</code>, and snapshots are synced off-site via pull-based <code>rsync</code>.
+        </p>
       </div>
       <div class="subcard">
         <h3>Container &amp; Secret Hygiene</h3>
-        <p>External images are pinned by version and SHA-256 digest. Passwords, Argon2id hashes, and session secrets stay in <code>chmod 600</code> local files excluded via <code>.gitignore</code>.</p>
+        <p>External images are pinned by exact version and SHA-256 digest instead of mutable <code>:latest</code> tags.
+          Docker JSON log rotation prevents disk exhaustion, and live secrets stay in <code>chmod 600</code> local files
+          excluded via <code>.gitignore</code>.</p>
+      </div>
+      <div class="subcard">
+        <h3>Strict Network Isolation</h3>
+        <p>Neither <code>web-db</code> nor <code>linkding-db</code> publishes host ports or joins the <code>proxy</code>
+          network&mdash;each database lives exclusively on its own <code>internal: true</code> backend network.</p>
       </div>
     </div>
   </div>
@@ -407,4 +705,5 @@ Caddy Reverse Proxy (127.0.0.1:8080 -&gt; container :80)
     Host: <code>NeonStarBlaster5000</code> (Raspberry Pi 5) &bull; Domain: <code>byfirebyforce.tail77c3dd.ts.net</code>
   </footer>
 </body>
+
 </html>
