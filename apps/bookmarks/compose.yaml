@@ -19,6 +19,9 @@ services:
       - LD_DB_PASSWORD=${LINKDING_DB_PASSWORD}
       - LD_DB_HOST=linkding-db
       - LD_DB_PORT=5432
+      - LD_ENABLE_AUTH_PROXY=True
+      - LD_AUTH_PROXY_USERNAME_HEADER=HTTP_REMOTE_USER
+      - LD_AUTH_PROXY_LOGOUT_URL=https://${TS_DOMAIN}/auth/logout
     volumes:
       - linkding_data:/etc/linkding/data
     networks:
