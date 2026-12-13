@@ -376,7 +376,7 @@
             </div>
           </td>
           <td><a href="/app/"><code>/app/</code></a></td>
-          <td>Custom Tetris Web App + PostgreSQL</td>
+          <td>Custom Tetris Web App (Angular + Rust)</td>
           <td><span class="badge public">Public</span></td>
           <td>Self-written web app with a persistent PostgreSQL leaderboard (<code>web-db</code>), built via GitHub
             Actions.</td>
@@ -516,8 +516,8 @@
     <div class="service-doc">
       <h3>Custom Tetris Web App + PostgreSQL (<code>/app/</code>)</h3>
       <h4>General Purpose</h4>
-      <p>A self-written browser-based Tetris web application backed by a PostgreSQL database (<code>web-db</code>) that
-        stores player high scores and leaderboard entries.</p>
+      <p>A self-written Angular + Rust browser-based Tetris web application backed by a PostgreSQL database
+        (<code>web-db</code>) that stores player high scores and leaderboard entries.</p>
       <h4>Motivation</h4>
       <p>Beyond hosting off-the-shelf tools, I wanted a custom application in the stack to demonstrate a complete CI/CD
         workflow—from writing code and building an <code>arm64</code> container image in GitHub Actions to deploying it
@@ -557,8 +557,9 @@
         and complex to maintain on a Pi, whereas Copyparty runs in a tiny memory footprint with instant startup.</p>
       <h4>Technical Notes</h4>
       <p>Copyparty listens on port <code>3923</code> behind Caddy's <code>forward_auth</code> (Authelia SSO) under
-        <code>/files/</code> and mounts persistent host/volume storage for uploaded files. As defense in depth, it also
-        enforces its own account password (<code>COPYPARTY_PASSWORD</code> injected via <code>.env</code>).
+        <code>/files/</code> and mounts persistent Docker volumes (<code>copyparty_data</code>,
+        <code>copyparty_state</code>) for uploaded files. As defense in depth, it also enforces its own account password
+        (<code>COPYPARTY_PASSWORD</code> injected via <code>.env</code>).
       </p>
     </div>
 
@@ -651,15 +652,20 @@
       <li><strong>Create the shared proxy network and local secrets</strong> (excluded from Git via
         <code>.gitignore</code>):
         <pre class="codeblock">docker network create proxy
-          cp .env.example .env &amp;&amp; chmod 600 .env # fill in database &amp; service passwords</pre>
+          cp .env.example .env &amp;&amp; chmod 600 .env # fill in domain &amp; passwords</pre>
       </li>
-      <li><strong>Generate an Argon2id password hash for Authelia</strong> and save it in
-        <code>auth/secrets/users_database.yml</code> (<code>chmod 600</code>):
-        <pre class="codeblock">docker run --rm authelia/authelia:4.39.28 authelia crypto hash generate argon2</pre>
+      <li><strong>Generate Authelia secrets and Argon2id password hash</strong> (stored in <code>auth/secrets/</code>,
+        <code>chmod 600</code>):
+        <pre class="codeblock">mkdir -p auth/secrets
+          openssl rand -hex 32 &gt; auth/secrets/jwt_secret
+          openssl rand -hex 32 &gt; auth/secrets/session_secret
+          openssl rand -hex 32 &gt; auth/secrets/storage_encryption_key
+          docker run --rm authelia/authelia:4.39.28 authelia crypto hash generate argon2
+          chmod 600 auth/secrets/*</pre>
       </li>
       <li><strong>Start all Docker Compose stacks</strong> (external images are pinned by version/SHA-256 digest):
-        <pre class="codeblock">for stack in proxy auth web bookmarks files monitoring; do
-          (cd "$stack" &amp;&amp; docker compose up -d)
+        <pre class="codeblock">for dir in proxy auth apps/web apps/bookmarks apps/files apps/monitoring; do
+          docker compose --env-file .env -f "$dir/compose.yaml" up -d
           done</pre>
       </li>
       <li><strong>Expose Caddy publicly via Tailscale Funnel:</strong>
